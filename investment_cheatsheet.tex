@@ -1,0 +1,609 @@
+% Investment Science Cheat Sheet Ch7-12 Full
+% xelatex investment_cheatsheet.tex
+\documentclass[landscape,a4paper]{article}
+\usepackage[landscape,top=2mm,bottom=2mm,left=2mm,right=2mm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{mdframed}
+
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Serif CJK SC}
+
+\setlength{\columnsep}{1.8mm}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{0pt}
+
+\titlespacing{\section}{0pt}{0.5pt}{0pt}
+
+\setlist[itemize]{leftmargin=2.5mm,topsep=0pt,itemsep=-1pt,parsep=0pt,label=\tiny$\cdot$}
+
+\newcommand{\h}[1]{{\fontsize{5.3}{5.8}\bfseries\color{blue!85!black}#1}\par\vspace{0.5pt}}
+\newcommand{\sh}[1]{{\fontsize{4.9}{5.4}\bfseries\color{red!75!black}#1}\par\vspace{0pt}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\key}[1]{\textbf{#1}}
+
+\begin{document}
+\fontsize{4.5}{5.1}\selectfont
+\pagestyle{empty}
+
+%==================== 正面 ====================
+\begin{multicols}{5}
+
+%-------- CH7 --------
+\h{【CH7 投资组合理论】}
+\textbf{主线：}概率基础$\to$投资组合收益风险$\to$分散化$\to$有效前沿$\to$两基金/单基金定理。核心：收益不确定时如何在期望收益与风险间权衡。
+
+\sh{1. 概率基础}
+$E[x]=\sum x_ip_i$（离散）；$E[x]=\int xf(x)dx$（连续，$f(x)\ge0$，$\int f=1$）\\
+$\mathrm{Var}[x]=E[x^2]-(E[x])^2=E[(x-\mu)^2]$；$\sigma_x=\sqrt{\mathrm{Var}[x]}$\\
+$\sigma_{12}=E[x_1x_2]-E[x_1]E[x_2]$（协方差）；$|\sigma_{12}|\le\sigma_1\sigma_2$\\
+$\rho_{12}=\sigma_{12}/(\sigma_1\sigma_2)$，$-1\le\rho\le1$；$\rho=1\Leftrightarrow x_2=ax_1+b(a>0)$\\
+线性：$E[ax+b]=aE[x]+b$，$\mathrm{Var}[ax+b]=a^2\mathrm{Var}[x]$\\
+$\mathrm{Var}[\alpha x+\beta y]=\alpha^2\sigma_x^2+2\alpha\beta\sigma_{xy}+\beta^2\sigma_y^2$\\
+正态：$X\sim N(\mu,\sigma^2)$，$Z=(X-\mu)/\sigma\sim N(0,1)$\\
+高斯随机向量：$f_X(x)=\frac{1}{(2\pi)^{n/2}|\Sigma|^{1/2}}\exp\!\left(-\tfrac{1}{2}(x-\mu)^\top\Sigma^{-1}(x-\mu)\right)$\\
+样本统计量（$m$个观测）：$\bar{x}_i=\frac{1}{m}\sum_k x_i^k$；$s^2=\frac{1}{m-1}\sum_k(x_i^k-\bar{x}_i)^2$\\
+样本协方差$=\frac{1}{m-1}\sum_k(x_i^k-\bar{x}_i)(x_j^k-\bar{x}_j)$；协方差矩阵$\Sigma=E[XX^\top]-E[X]E[X]^\top$
+
+\sh{2. 投资组合收益与风险}
+$n$个资产，权重$\mat{w}=(w_1,\ldots,w_n)^\top$，$\mat{e}^\top\mat{w}=1$\\
+\key{卖空}：借资产卖出，未来买回归还，利润$x_0-x_1=-rx_0$，权重可为负\\
+组合收益率：$r_p=\mat{r}^\top\mat{w}=\sum w_ir_i$\\
+期望：$\bar{r}_p=\bar{\mat{r}}^\top\mat{w}=\sum w_i\bar{r}_i$\\
+方差：$\sigma_p^2=\mat{w}^\top\Sigma\mat{w}=\sum_i\sum_j w_iw_j\sigma_{ij}$\\
+均值-标准差图：横轴$\sigma_p$，纵轴$\bar{r}_p$，投资选择可视化
+
+\sh{3. 分散化效应}
+$n$个\key{独立}资产，等权$w_i=1/n$：\\
+$\bar{r}_p=m$（均值不变），$\sigma_p^2=\sigma^2/n\to0$（风险消除）\\
+$n$个\key{相关}资产（同$\rho$，同$\sigma^2$）：\\
+$\sigma_p^2=\frac{\sigma^2}{n}+\frac{n-1}{n}\rho\sigma^2\xrightarrow{n\to\infty}\rho\sigma^2$（\key{风险下限}，系统性风险）\\
+\key{关键区分}：非系统性风险（特质风险）可分散；系统性风险（市场共同波动）不可分散\\
+相关性越低，分散化效果越好；$\rho=-1$时可完全消除风险
+
+\sh{4. 可行区域与有效前沿}
+所有可行权重$\mat{w}$在均值-标准差图上构成\key{可行区域}\\
+允许卖空$\to$可行区域更大；禁止卖空$\to$可行区域收缩\\
+可行区域\key{左边界}=最小方差集合（minimum variance set）\\
+最小方差集合\key{上半部分}=\key{有效前沿}（efficient frontier）\\
+有效前沿：在给定风险下期望收益最高，或给定收益下风险最小的组合集合\\
+理性风险厌恶投资者应选有效前沿上的组合（不被支配）
+
+\sh{5. MV1模型（纯风险资产）}
+给定目标收益$r_d$，最小化组合方差：\\
+$\min_{\mat{w}}\frac{1}{2}\mat{w}^\top\Sigma\mat{w}$ s.t. $\bar{\mat{r}}^\top\mat{w}=r_d$，$\mat{e}^\top\mat{w}=1$\\
+Lagrangian：$L=\frac{1}{2}\mat{w}^\top\Sigma\mat{w}-\lambda(\bar{\mat{r}}^\top\mat{w}-r_d)-\mu(\mat{e}^\top\mat{w}-1)$\\
+FOC：$\Sigma\mat{w}=\lambda\bar{\mat{r}}+\mu\mat{e}$ $\Rightarrow$ $\mat{w}^*=\lambda\Sigma^{-1}\bar{\mat{r}}+\mu\Sigma^{-1}\mat{e}$\\
+定义：$A=\bar{\mat{r}}^\top\Sigma^{-1}\bar{\mat{r}}$，$B=\mat{e}^\top\Sigma^{-1}\bar{\mat{r}}$，$C=\mat{e}^\top\Sigma^{-1}\mat{e}$，$D=AC-B^2>0$\\
+解：$\lambda=(Cr_d-B)/D$，$\mu=(A-Br_d)/D$
+
+\sh{6. 有效前沿方程（双曲线）}
+$\sigma_p^2=\frac{Cr_d^2-2Br_d+A}{D}$（在$\bar{r}$-$\sigma$图上为双曲线）\\
+全局最小方差点：$\sigma_{min}^2=1/C$，$r_{min}=B/C$，$\mat{w}_{gmv}=\Sigma^{-1}\mat{e}/C$
+
+\sh{7. 两基金定理}
+\key{结论}：任意有效组合可由\key{两个}有效组合线性组合得到\\
+$\mat{w}^*=\alpha\mat{w}^1+(1-\alpha)\mat{w}^2$，对应目标收益$r_d=\alpha r_d^1+(1-\alpha)r_d^2$\\
+\key{计算两基金}：$\mat{w}=\lambda\Sigma^{-1}\bar{\mat{r}}+\mu\Sigma^{-1}\mat{e}$\\
+令$\lambda=0,\mu=1$得$\mat{g}=\Sigma^{-1}\mat{e}$（归一化得基金1：GMV组合）\\
+令$\lambda=1,\mu=0$得$\mat{h}=\Sigma^{-1}\bar{\mat{r}}$（归一化得基金2）\\
+对目标$r_d$：$\alpha=(r_d-\bar{r}^2)/(\bar{r}^1-\bar{r}^2)$，$\mat{w}^*=\alpha\mat{w}^1+(1-\alpha)\mat{w}^2$\\
+含义：只需两支基金即可覆盖整个有效前沿
+
+\sh{8. MV2（含无风险资产$r_f$）}
+无风险资产：$\mathrm{Var}=0$，与任何风险资产协方差=0\\
+最优风险资产权重：$\mat{w}^*=\lambda^*\Sigma^{-1}(\bar{\mat{r}}-r_f\mat{e})$\\
+$\lambda^*=(r_d-r_f)/[(\bar{\mat{r}}-r_f\mat{e})^\top\Sigma^{-1}(\bar{\mat{r}}-r_f\mat{e})]$\\
+有效前沿变为\key{射线}（从$r_f$出发经切点组合）：\\
+$\bar{r}_p-r_f=\sqrt{(\bar{\mat{r}}-r_f\mat{e})^\top\Sigma^{-1}(\bar{\mat{r}}-r_f\mat{e})}\cdot\sigma_p$
+
+\sh{9. 切点组合与单基金定理}
+切点组合$\mat{w}^\dagger=\Sigma^{-1}(\bar{\mat{r}}-r_f\mat{e})/(B-r_fC)$\\
+\key{单基金定理}：引入$r_f$后，所有有效组合=切点组合+无风险资产\\
+$\alpha^*=\frac{r_d-r_f}{\bar{r}_{p^\dagger}-r_f}$（配置在切点组合的比例）\\
+\key{Sharpe比率}：$SR_p=(\bar{r}_p-r_f)/\sigma_p$，切点组合SR\key{最大}\\
+含义：若借款利率=$r_f$，所有投资者持有同一风险资产组合（切点组合）
+
+\vfill\columnbreak
+
+%-------- CH8 --------
+\h{【CH8 市场均衡与CAPM】}
+\textbf{主线：}若所有投资者按MV准则投资，市场均衡时市场组合成为有效组合，单个资产期望收益由其与市场的系统性关系决定。\\
+需掌握：CML、CAPM公式、SML、系统/非系统风险、绩效评估、资产定价公式
+
+\sh{1. 市场组合与CML}
+\key{市场组合$M$}：市场中所有风险资产按\key{市值权重}组成的组合\\
+均衡：所有投资者共同持有市场组合（单基金定理的市场均衡推论）\\
+\key{CML（资本市场线）}：仅适用于由$r_f$和$M$构成的\key{有效组合}：\\
+$\bar{r}_p=r_f+\frac{\bar{r}_M-r_f}{\sigma_M}\cdot\sigma_p$（斜率=市场Sharpe比率）\\
+投资者保守$\to$部分配置$r_f$；激进$\to$借款放大$M$头寸
+
+\sh{2. CAPM核心公式}
+\key{SML（证券市场线）}：适用于\key{所有资产}（含无效资产）：\\
+$\bar{r}_i-r_f=\beta_i(\bar{r}_M-r_f)$\\
+$\beta_i=\sigma_{iM}/\sigma_M^2=\mathrm{Cov}(r_i,r_M)/\mathrm{Var}(r_M)$\\
+组合$\beta$：$\beta_p=\sum w_i\beta_i$（权重加权平均）
+
+\sh{3. Beta的含义}
+$\beta>1$：激进型，放大市场波动，要求更高收益\\
+$\beta=1$：与市场完全一致\\
+$0<\beta<1$：防御型，波动小于市场\\
+$\beta=0$：与市场不相关，期望收益$=r_f$\\
+$\beta<0$：与市场负相关（对冲资产）\\
+\key{CML vs SML}：CML横轴$\sigma$（全风险），仅限有效组合；SML横轴$\beta$（系统风险），适用所有资产
+
+\sh{4. 系统风险与非系统风险}
+单因子（市场模型）形式：$r_i=r_f+\beta_i(r_M-r_f)+\varepsilon_i$\\
+总风险分解：$\sigma_i^2=\underbrace{\beta_i^2\sigma_M^2}_{\text{系统风险}}+\underbrace{\mathrm{Var}[\varepsilon_i]}_{\text{非系统风险}}$\\
+$\sigma_{ij}=\beta_i\beta_j\sigma_M^2$（不同资产残差不相关）\\
+\key{系统风险}：市场整体波动带来，无法分散消除\\
+\key{非系统风险}：资产自身特质，足够多资产时可分散到0\\
+CAPM只给系统风险定价，非系统风险不获补偿
+
+\sh{5. 绩效评估}
+\key{Jensen指数$J$}：$\bar{r}-r_f=J+\beta(\bar{r}_M-r_f)$\\
+$J>0$：超过CAPM要求收益，跑赢市场基准\\
+$J<0$：低于基准，表现不佳\\
+\key{Sharpe指标}：$S=(\bar{r}-r_f)/s$（$s$=样本标准差）\\
+衡量单位总风险的超额收益，适合\key{独立持有}的基金比较\\
+\key{Treynor指标}：$T=(\bar{r}-r_f)/\beta$\\
+衡量单位系统风险超额收益，适合\key{分散投资组合}中基金比较\\
+区别：Sharpe用总风险，Treynor用系统风险，Jensen评估绝对超额表现
+
+\sh{6. CAPM资产定价}
+若资产未来期望现金流为$\bar{Q}$，beta为$\beta$：\\
+$P=\frac{\bar{Q}}{1+r_f+\beta(\bar{r}_M-r_f)}$（风险调整折现率）\\
+等价的\key{确定等价}形式：\\
+$P=\frac{1}{1+r_f}\!\left(\bar{Q}-\underbrace{\frac{\bar{r}_M-r_f}{\sigma_M^2}}_{\text{风险价格}\lambda}\mathrm{Cov}(Q,r_M)\right)$\\
+\key{直觉}：$\beta$越高，折现率越高，当前价格越低；$\mathrm{Cov}(Q,r_M)$越大，定价越低（风险越大）
+
+\sh{7. CAPM假设与局限}
+假设：单期模型；投资者MV偏好；同质预期；无摩擦市场（无税、无交易成本）；无限以$r_f$借贷；市场组合$M$=切点组合\\
+局限：均衡模型，实证检验困难；市场组合不可观测；投资者实际异质
+
+\vfill\columnbreak
+
+%-------- CH9 --------
+\h{【CH9 因子模型与参数估计】}
+\textbf{主线：}两大问题：(1)MV模型参数多，因子模型降维；(2)历史数据估计误差大，尤其均值估计不稳定。
+
+\sh{1. 因子模型的动机}
+$n$个资产，MV模型需估计参数总数：$n$均值+$n$方差+$\frac{n(n-1)}{2}$协方差$=\frac{n(n+3)}{2}$\\
+100只股票$\to$5150个参数（难以准确估计）\\
+因子模型思想：资产收益共同波动由少数几个基础随机源解释，减少参数量，区分系统/特质风险
+
+\sh{2. 单因子模型}
+$r_i=a_i+b_if+e_i$\\
+$b_i$=因子载荷（敏感性）；误差项假设：$E[e_i]=0$，$\mathrm{Cov}(e_i,f)=0$，$\mathrm{Cov}(e_i,e_j)=0$（$i\ne j$）\\
+推导：$\bar{r}_i=a_i+b_i\bar{f}$\\
+$\sigma_i^2=b_i^2\sigma_f^2+\sigma_{e_i}^2$（系统+特质）\\
+$\sigma_{ij}=b_ib_j\sigma_f^2$（$i\ne j$，通过共同因子关联）\\
+因子载荷：$b_i=\mathrm{Cov}(r_i,f)/\sigma_f^2$\\
+只需估计$3n+1$个参数（vs完整协方差矩阵$\frac{n(n+3)}{2}$）\\
+\key{市场模型}：$r_i=\alpha_i+\beta_ir_M+e_i$（因子=市场收益$r_M$）
+
+\sh{3. 多因子模型（最多2因子）}
+$r_i=a_i+b_{1i}f_1+b_{2i}f_2+e_i$\\
+因子正交时（$\mathrm{Cov}(f_1,f_2)=0$）：\\
+$\sigma_i^2=b_{1i}^2\sigma_{f_1}^2+b_{2i}^2\sigma_{f_2}^2+\sigma_{e_i}^2$\\
+$\sigma_{ij}=b_{1i}b_{1j}\sigma_{f_1}^2+b_{2i}b_{2j}\sigma_{f_2}^2$（$i\ne j$）\\
+常见因子：宏观变量（GNP、CPI、利率）、市场收益率、行业指数
+
+\sh{4. 投资组合与风险分解（不要求）}
+组合$r_p=a+bf+e$，其中$a=\sum w_ia_i$，$b=\sum w_ib_i$，$e=\sum w_ie_i$\\
+$\sigma_p^2=b^2\sigma_f^2+\sigma_e^2$；随资产数增加$\sigma_e^2\to0$但$b^2\sigma_f^2$不消除
+
+\sh{5. CAPM与因子模型关系（不要求）}
+CAPM可看作以市场超额收益为因子的单因子模型：$r_i-r_f=\alpha_i+\beta_i(r_M-r_f)+e_i$\\
+若CAPM成立：$\alpha_i=0$，$\beta_i=\sigma_{iM}/\sigma_M^2$\\
+$\alpha_i>0$超额表现（Jensen指数）；$\alpha_i<0$表现不足
+
+\sh{6. APT套利定价理论（不要求）}
+建立在因子模型+无套利思想；不要求MV偏好，但资产数量需足够多\\
+$\bar{r}_i\approx r_f+b_{i1}\lambda_1+\cdots+b_{im}\lambda_m$，$\lambda_k$=第$k$因子风险价格\\
+APT是CAPM的推广（多因子、无套利）
+
+\sh{7. 数据与参数估计}
+\key{时间尺度换算}：年收益$\bar{r}_y$，年标准差$\sigma_y$，则$p$年：$\bar{r}_p=p\bar{r}_y$，$\sigma_p=\sqrt{p}\sigma_y$\\
+（月度类推：$p=1/12$）；样本均值为无偏估计，$\mathrm{Var}[\bar{x}]=\sigma^2/m$\\
+\key{均值估计}：样本均值标准误$\sigma_{\bar{r}}=\sigma/\sqrt{n}$，非常不稳定\\
+（$\sigma$大而$\mu$小时，即使大样本量，估计误差仍可能大于$\mu$本身）\\
+\key{方差估计}：$s^2=\frac{1}{m-1}\sum(x_i^k-\bar{x})^2$为无偏估计；正态下$\mathrm{Var}[s^2]=2\sigma^4/(m-1)$\\
+相同样本量下，方差估计比均值估计\key{更可靠}\\
+$\beta$估计：OLS回归$r_i$对$r_M$：$\hat{\beta}_i=\mathrm{Cov}(r_i,r_M)/\mathrm{Var}(r_M)$\\
+\key{分散化实证（Wagner\&Lau, 1971）}：用1960-1970美股数据，持有约20只股票可消除约95\%的非系统风险，继续增加资产边际收益递减
+
+\vfill\columnbreak
+
+%-------- CH10: 效用理论 --------
+\h{【CH10 效用函数与风险厌恶】}
+\textbf{主线：}效用函数$\to$风险厌恶/确定等价$\to$与MV准则的关系$\to$状态价格/风险中性（不要求）$\to$VaR/CVaR
+
+\sh{1. 效用函数}
+效用函数把结果映射为数值，用来比较不同选择。\key{排序}重要，数值本身不重要\\
+等价效用：$V(x)=aU(x)+b$（$a>0$）与$U(x)$给出相同排序，视为等价\\
+期望效用：$EU(x)=\sum p_iU(x_i)=\int U(x)dF(x)$
+
+\sh{2. 风险偏好}
+\key{风险厌恶}：$U$凹（concave），$U''<0$\\
+Jensen不等式：$E[U(x)]\le U(E[x])$（即$C\le E[x]$）\\
+\key{风险中性}：$U$线性，$U''=0$，$C=E[x]$\\
+\key{风险偏好}：$U$凸，$U''>0$，$E[U(x)]\ge U(E[x])$，$C\ge E[x]$
+
+\sh{3. 确定等价与风险溢价}
+\key{确定等价}$C$：满足$U(C)=E[U(x)]$的确定值（无差异点）\\
+\key{风险溢价}$\pi=E[x]-C\ge0$（风险厌恶者愿意放弃的财富）\\
+等价：$U(\mu-\pi)=EU(x)$，$\mu=E[x]$\\
+小风险近似：$\pi\approx\frac{\sigma^2}{2}A(\mu)$\\
+均值-方差近似：$E[U(x)]\approx U(\mu)-\frac{\sigma^2}{2}U''(\mu)$
+
+\sh{4. Arrow-Pratt风险厌恶系数}
+\key{绝对风险厌恶}（ARA）：$A(x)=-U''(x)/U'(x)$\\
+\key{相对风险厌恶}（RRA）：$R(x)=xA(x)=-xU''(x)/U'(x)$\\
+$A(x)$衡量在财富$x$下，绝对风险厌恶程度
+
+\sh{5. 常见效用函数（重点！）}
+\key{CARA（指数效用）}：$U(x)=-\frac{1}{a}e^{-ax}$，$a>0$\\
+$A(x)=a$（常数，故名CARA）；$R(x)=ax$（递增）\\
+正态分布下：$EU$等价于最大化$\mu-\frac{a}{2}\sigma^2$（与MV一致）\\
+\key{对数效用}：$U(x)=\ln x$（CRRA特例，$b=1$）\\
+$A(x)=1/x$（递减ARA，较现实）；$R(x)=1$（常数）\\
+\key{CRRA（幂函数）}：$U(x)=\frac{x^{1-b}}{1-b}$（$b\ne1$），$R(x)=b$（常数）\\
+\key{二次效用}：$U(x)=x-\frac{b}{2}x^2$（$b>0$，仅$x<1/b$有意义）\\
+$A(x)=b/(1-bx)$（递增ARA，不现实！）；但\key{二次效用$\Leftrightarrow$MV准则}\\
+风险中性：$U(x)=x$，$A(x)=0$
+
+\sh{6. 与MV准则的关系}
+\key{二次效用}$\Leftrightarrow$ MV准则（在给定期望下最小化方差，完全等价）\\
+\key{正态分布}$\Rightarrow$ MV与期望效用排序一致（对任意风险厌恶者）\\
+一般情况：小风险时MV是很好的近似（误差为$O(\sigma^3)$）
+
+\sh{7. 随机占优}
+\key{一阶随机占优（FSD）}：$F_A(x)\le F_B(x)$对所有$x$\\
+$\Rightarrow$ 所有满足$U'>0$的投资者偏好A（A在任何分位数都不差）\\
+\key{二阶随机占优（SSD）}：$\int_{-\infty}^xF_A(t)dt\le\int_{-\infty}^xF_B(t)dt$对所有$x$\\
+$\Rightarrow$ 所有风险厌恶者（$U'>0,U''<0$）偏好A\\
+FSD$\Rightarrow$SSD；SSD$\not\Rightarrow$FSD（SSD条件弱于FSD）\\
+SSD等价：A的期望效用$\ge$B（对所有风险厌恶者）
+
+\sh{8. 效用函数下的定价（了解）}
+最大化$E[U(x)]$的最优解导出：$P_i=\frac{E[U'(x^*)d_i]}{R\cdot E[U'(x^*)]}$\\
+对数效用：$P=E[d/R^*]$（$R^*$随机折现因子）
+
+\vfill\columnbreak
+
+%-------- CH10: 风险度量 --------
+\h{【CH10 风险度量】}
+
+\sh{1. VaR（在险价值）}
+\key{定义}：$\mathrm{VaR}_p(X)=-F^{-1}(p)=-F_X^{-1}(p)$\\
+含义：损失超过$\mathrm{VaR}_p$的概率为$p$，即$P(\text{损失}>\mathrm{VaR}_p)=p$\\
+等价：$P(X\le-\mathrm{VaR}_p)=p$（$X$=收益）\\
+\key{正态分布}（$X\sim N(\mu,\sigma^2)$）：\\
+$\mathrm{VaR}_p=-\sigma F_N^{-1}(p)-\mu=\sigma z_{1-p}-\mu$\\
+（$z_\alpha=\Phi^{-1}(\alpha)>0$为正态分位数）\\
+常用：$z_{0.95}=1.645$，$z_{0.99}=2.326$\\
+例：$p=0.05$（95\%置信）：$\mathrm{VaR}_{0.05}=1.645\sigma-\mu$\\
+\key{优点}：直观、易解释；被监管广泛采用\\
+\key{缺点}：不刻画尾部损失大小；一般不满足次可加性（不相合）
+
+\sh{2. CVaR/ES（条件在险价值）}
+$\mathrm{CVaR}_p(X)=-E[X\mid X\le x_p]$（超过VaR时的平均损失）\\
+$x_p=F^{-1}(p)$为$p$分位数（收益的低分位数）\\
+正态：$\mathrm{CVaR}_p=-\mu+\sigma\frac{\phi(z_{1-p})}{p}$（$\phi$=标准正态PDF）\\
+恒有$\mathrm{CVaR}_p\ge\mathrm{VaR}_p$（CVaR更保守）\\
+\key{优点}：反映极端损失严重程度；满足相合性
+
+\sh{3. 相合风险度量（Artzner等）}
+满足以下四条公理的风险度量称为\key{相合的}（coherent）：\\
+(1) \key{平移不变}：$\rho(X+c)=\rho(X)-c$（持有现金$c$可降低风险$c$）\\
+(2) \key{次可加}：$\rho(X+Y)\le\rho(X)+\rho(Y)$（分散化有益！）\\
+(3) \key{正齐次}：$\rho(\lambda X)=\lambda\rho(X)$，$\lambda>0$（规模成比例）\\
+(4) \key{单调}：$X\le Y\Rightarrow\rho(X)\ge\rho(Y)$（更差的收益风险更大）\\
+\key{CVaR满足全部4条（相合）}\\
+\key{VaR不满足次可加性（不相合）}——这是VaR最重要的缺陷\\
+次可加失败意味着：两个风险组合在一起可能比分开来更危险（违直觉）\\
+均值-CVaR优化$\to$\key{线性规划（LP）}（实践中更常用）\\
+均值-VaR优化$\to$\key{混合整数规划（MILP）}（更难）
+
+\sh{4. 状态价格与风险中性定价（不要求）}
+状态价格$\Psi_s>0$（正$\Leftrightarrow$无套利）\\
+$P=\sum_s d^s\Psi_s$；风险中性概率$q_s=\Psi_s/\Psi_0$，$\sum q_s=1$\\
+$P=\frac{1}{R}\hat{E}[d]$（$R$=无风险总收益，$\hat{E}$=风险中性期望）\\
+风险中性定价是期权定价的理论基础
+
+\end{multicols}
+
+\newpage
+
+%==================== 背面 ====================
+\begin{multicols}{5}
+
+%-------- CH11: 远期与互换 --------
+\h{【CH11 远期合约与互换】}
+\textbf{主线：}三类衍生品（远期、期货、互换），核心是无套利定价。远期约定未来买卖价格，期货是标准化远期+逐日盯市，互换=一系列远期。\\
+需掌握：远期价格、合约价值、现货-远期平价、带现金流定价、期货机制、套期保值、最小方差对冲
+
+\sh{1. 远期合约基本概念}
+\key{定义}：双方约定在未来时刻$T$以价格$K$买卖标的资产\\
+\key{多头}（long）：以$K$买入；\key{空头}（short）：以$K$卖出\\
+到期收益：多头$S_T-K$，空头$K-S_T$（义务，非权利）\\
+注：远期vs期权——远期双方有义务，期权买方有权利
+
+\sh{2. 无套利定价——远期价格}
+\key{无套利逻辑}：在$t$时刻，若买入现货+做空远期构成无风险头寸，则：\\
+\key{远期价格}（无红利资产）：$F_t=S_te^{r(T-t)}$（连续复利）\\
+或$F_t=S_t(1+r_f)^{T-t}$（离散）；亦可写为$F_t=S_t/d(t,T)$\\
+\key{现货-远期平价}：$F_0=S_0e^{rT}$（$t=0$时）\\
+若市场价偏离：买低卖高，构造无套利收益\\
+\key{远期合约价值}（$t$时刻，开仓交割价$K$）：\\
+$f_t=S_t-Ke^{-r(T-t)}$（多头）；$f_t=Ke^{-r(T-t)}-S_t$（空头）\\
+开仓时$K=F_0$，$f_0=0$；此后随$S_t$变化，$f_t\ne0$
+
+\sh{3. 带现金流资产的远期}
+\key{已知现金收益}（现值为$I$，如股票红利、债券票息）：\\
+$F_0=(S_0-I)e^{rT}$（扣除红利现值再乘无风险增长）\\
+$f_t=S_t-I_t-Ke^{-r(T-t)}$\\
+\key{连续股息率$q$}（如股指）：$F_0=S_0e^{(r-q)T}$\\
+$f_t=S_te^{-q(T-t)}-Ke^{-r(T-t)}$\\
+\key{外汇远期}（利率平价）：$F_0=S_0e^{(r_d-r_f)T}$\\
+（$r_d$=国内利率，$r_f$=外国利率）\\
+\key{商品远期}：$F_0=S_0e^{(r+u-y)T}$\\
+（$u$=仓储成本率，$y$=便利收益率convenience yield）
+
+\sh{4. 互换（不要求）}
+\key{定义}：将一组现金流交换为另一组，普通互换=付固定+收浮动（或反之）\\
+\key{互换=一系列远期合约的组合}\\
+\key{利率互换}：固定换浮动；帮助不同信用等级公司降低融资成本\\
+\key{互换利率$c$}（固定利率，使互换初始价值=0）：\\
+$c=\frac{1-e^{-r_nT_n}}{\sum_{i=1}^ne^{-r_iT_i}}$（PV固定腿=PV浮动腿）\\
+商品互换：固定支付$X$，浮动支付现货价格$S_i$，每期远期现金流差额贴现求和
+
+\vfill\columnbreak
+
+%-------- CH11: 期货与对冲 --------
+\h{【CH11 期货合约与对冲策略】}
+
+\sh{1. 期货 vs 远期}
+\begin{tabular}{ll}
+\textbf{期货} & \textbf{远期}\\
+交易所交易 & OTC场外\\
+合约标准化 & 定制化\\
+逐日盯市 & 到期一次结算\\
+保证金账户 & 无保证金\\
+违约风险低 & 违约风险较高\\
+多数平仓了结 & 多数实物交割\\
+流动性高 & 流动性低\\
+\end{tabular}\\
+\key{逐日盯市}：期货价格每天变化，保证金账户每日结算盈亏\\
+多头：期货价格$\uparrow$获益；空头：期货价格$\downarrow$获益\\
+期货当日价值$\approx0$（已盯市）；远期价值随时间变化（可能非零）\\
+到期时期货价格$\to$现货价格（收敛）\\
+\key{利率确定时}：期货价格=远期价格；\key{利率随机时}：期货$\ne$远期（凸性调整）\\
+期货需标准化：资产等级、合约规模、交割地点、交割月份
+
+\sh{2. 套期保值基本概念}
+\key{目标}：降低现金流不确定性（\key{不是}获得额外收益！）\\
+\key{空头对冲}：未来将\key{卖出}资产，担心价格下跌$\to$卖出期货锁定价格\\
+\key{多头对冲}：未来将\key{买入}资产，担心价格上涨$\to$买入期货锁定成本\\
+\key{基差}$b_t=S_t-F_t$（现货价-期货价）；到期时$b_T\to0$（收敛）\\
+\key{基差风险}：对冲期间基差变化的不确定性，导致非完美对冲\\
+非完美对冲原因：标的资产不完全相同（交叉对冲）、期货到期日不匹配、合约规模约束\\
+\key{交叉对冲}：现货与期货为不同但相关资产（如航空燃油用原油期货对冲）
+
+\sh{3. 最小方差对冲比率}
+设$\Delta S$=现货价格变动，$\Delta F$=期货价格变动：\\
+$h^*=\rho\frac{\sigma_S}{\sigma_F}=\frac{\mathrm{Cov}(\Delta S,\Delta F)}{\mathrm{Var}(\Delta F)}$\\
+$\rho$=相关系数（越高对冲效果越好）\\
+\key{最优合约数}：$N^*=h^*\frac{Q_A}{Q_F}$\\
+（$Q_A$=持仓规模，$Q_F$=每份期货合约规模）\\
+\key{对冲效果}$e=\rho^2$（消除的方差比例）\\
+剩余方差=$\mathrm{Var}(\Delta S)(1-\rho^2)$（基差风险）\\
+多头对冲（买入$W$单位）：$h^*=\beta W$，$\beta=\mathrm{Cov}(S_T,F_T)/\mathrm{Var}(F_T)$\\
+空头对冲（卖出$W$单位）：$h^*=-\beta W$
+
+\sh{4. 股指期货——Beta对冲}
+将组合Beta从$\beta_P$调整到$\beta^*$（$\beta_F\approx1$对股指期货）：\\
+$N^*=\frac{\beta^*-\beta_P}{\beta_F}\cdot\frac{P}{F}$\\
+（$P$=组合市值，$F$=期货合约价值=期货价格$\times$合约乘数）\\
+完全消除市场风险（$\beta^*=0$）：$N^*=-\frac{\beta_PP}{F}$（卖出$N^*$份）\\
+提高Beta（看涨后市）：买入期货；降低Beta（防御）：卖出期货
+
+\sh{5. 利率期货——久期对冲}
+\key{价格变动近似}：$\Delta P\approx-D\cdot P\cdot\Delta y$（$D$=修正久期，$y$=到期收益率）\\
+\key{所需合约数}：$N^*=\frac{D^*P^*-D_PP_P}{D_FP_F}$\\
+（目标组合久期$D^*$，当前久期$D_P$，期货久期$D_F$）\\
+增加久期（预期降息）：买入期货（$N^*>0$）\\
+降低久期（预期升息）：卖出期货（$N^*<0$）
+
+\vfill\columnbreak
+
+%-------- CH12: 期权基础 --------
+\h{【CH12 期权基础与策略】}
+\textbf{主线：}期权概念$\to$看涨-看跌平价$\to$组合策略$\to$二叉树定价$\to$Black-Scholes模型\\
+需掌握：支付结构、无套利价格边界、风险中性定价、二叉树递推、BS公式、Delta对冲
+
+\sh{1. 期权基本概念}
+\key{看涨期权（Call）}：持有人以执行价$K$\key{买入}标的的权利\\
+\key{看跌期权（Put）}：持有人以执行价$K$\key{卖出}标的的权利\\
+\key{欧式}：只能在到期日$T$执行；\key{美式}：到期前任意时刻可执行\\
+买方有\key{权利}，支付期权费$c$或$p$；卖方有\key{义务}，收取期权费\\
+ITM（实值）：立即执行有正收益；ATM：$S=K$；OTM（虚值）：执行无收益
+
+\sh{2. 到期收益与利润}
+多头看涨：收益$=\max(S_T-K,0)$；利润$=$收益$-c$\\
+空头看涨：收益$=-\max(S_T-K,0)$；利润$=c-$损失\\
+多头看跌：收益$=\max(K-S_T,0)$；利润$=$收益$-p$\\
+空头看跌：收益$=-\max(K-S_T,0)$；利润$=p-$损失\\
+\key{零和游戏}：买方利润+卖方利润$=0$
+
+\sh{3. 期权价格影响因素}
+\begin{tabular}{lcc}
+因素 & Call & Put\\
+$S_0\uparrow$ & $\uparrow$ & $\downarrow$\\
+$K\uparrow$ & $\downarrow$ & $\uparrow$\\
+$T\uparrow$ & $\uparrow$（美式）& $\uparrow$（美式）\\
+$\sigma\uparrow$ & $\uparrow$ & $\uparrow$\\
+$r\uparrow$ & $\uparrow$ & $\downarrow$\\
+红利$\uparrow$ & $\downarrow$ & $\uparrow$\\
+\end{tabular}\\
+\key{波动率$\sigma\uparrow$同时提高Call和Put}：因为期权支付有非线性（下行有地板，上行无上限）
+
+\sh{4. 看涨-看跌平价（重要！）}
+欧式（无红利）：$c+Ke^{-rT}=p+S_0$\\
+推导：左边（long call + PV($K$)现金）= 右边（long put + long stock），两者到期支付相同\\
+若不满足$\Rightarrow$套利机会\\
+变形：$c-p=S_0-Ke^{-rT}$（Call比Put贵，若$S_0>Ke^{-rT}$）\\
+美式（无红利）：$S_0-K\le C-P\le S_0-Ke^{-rT}$
+
+\sh{5. 无套利价格边界（不要求）}
+欧式看涨：$\max(S_0-Ke^{-rT},0)\le c\le S_0$\\
+欧式看跌：$\max(Ke^{-rT}-S_0,0)\le p\le Ke^{-rT}$\\
+美式$\ge$欧式：$C\ge c$，$P\ge p$（提前执行权有价值）
+
+\sh{6. 提前执行问题}
+\key{美式看涨（无红利）：永远不应提前执行}，$C=c$\\
+原因：$c\ge S_0-Ke^{-rT}>S_0-K$，卖出Call比立即执行更合算\\
+持有Call仍有时间价值（保险价值），提前执行放弃了它\\
+\key{有红利时}：可能在除息日前提前执行（获取红利）\\
+\key{美式看跌：可能提前执行}（深度ITM时）\\
+原因：立即获得$K$可以赚利息；继续持有可能只获得更少（当利息收益$>$保险价值时执行）
+
+\sh{7. 主要期权组合策略}
+\key{保护性看跌}：long股票+long put$\to$下行有保护，上行参与\\
+\key{备兑看涨}：long股票+short call$\to$增加收入，放弃上涨空间\\
+\key{牛市价差}（$K_1<K_2$）：long $c(K_1)$+short $c(K_2)$，净成本$c_1-c_2>0$\\
+赌价格温和上涨；最大利润$K_2-K_1-(c_1-c_2)$；最大损失$c_1-c_2$\\
+\key{熊市价差}：long $c(K_2)$+short $c(K_1)$，赌价格下跌；也可用Put构建\\
+\key{蝶式价差}（$K_1<K_2<K_3$，$K_2$居中）：\\
+long $c(K_1)$+short $2c(K_2)$+long $c(K_3)$，净成本$c_1-2c_2+c_3>0$\\
+赌价格在$K_2$附近稳定（低波动）；$S_T=K_2$时利润最大\\
+\key{跨式（Straddle）}：long $c(K)$+long $p(K)$（同$K$同$T$）\\
+总成本$c+p$；赌大幅波动（方向不限）；盈亏平衡$S_T=K\pm(c+p)$\\
+\key{异跨式（Strangle）}：long OTM $c(K_2)$+long OTM $p(K_1)$，$K_1<K_2$\\
+比跨式便宜（因为OTM），但需要更大波动才能盈利
+
+\vfill\columnbreak
+
+%-------- CH12: 二叉树定价 --------
+\h{【CH12 二叉树定价】}
+
+\sh{1. 单期二叉树设置}
+当前股价$S_0$，到期时：上涨到$uS_0$（期权收益$f_u$）或下跌到$dS_0$（收益$f_d$）\\
+\key{无套利条件}：$d<e^{r\Delta t}<u$（若不满足有套利机会）
+
+\sh{2. 两种等价定价方法（结果相同！）}
+\key{方法一：复制组合法}\\
+$\Delta$份股票+$B$份无风险债券完全复制期权：\\
+$\Delta uS_0+Be^{r\Delta t}=f_u$，$\Delta dS_0+Be^{r\Delta t}=f_d$\\
+$\Delta=\frac{f_u-f_d}{(u-d)S_0}$（期权Delta，对冲比率）\\
+$B=e^{-r\Delta t}\frac{uf_d-df_u}{u-d}$，期权价格$f_0=\Delta S_0+B$\\
+\key{方法二：风险中性定价法}\\
+风险中性概率：$q=\frac{e^{r\Delta t}-d}{u-d}$，$1-q=\frac{u-e^{r\Delta t}}{u-d}$\\
+$f_0=e^{-r\Delta t}[qf_u+(1-q)f_d]$\\
+\key{关键}：$q$不是真实上涨概率！是令股票期望收益等于$r_f$的概率\\
+风险中性世界：所有资产期望收益均为$r_f$，然后折现
+
+\sh{3. 多期二叉树——逆向归纳}
+步骤：\\
+1. 建立价格树：从$S_0$出发，每步乘$u$（上）或$d$（下）\\
+2. 计算所有到期节点的期权收益$f_{n,j}$\\
+3. 从右向左递推：$f_t=e^{-r\tau}[qf_{t+1,u}+(1-q)f_{t+1,d}]$\\
+$n$期欧式：$f_0=e^{-rT}\sum_{j=0}^n\binom{n}{j}q^j(1-q)^{n-j}f_{n,j}$\\
+每步Delta：$\Delta_t=(f_{t+1,u}-f_{t+1,d})/[(u-d)S_t]$（随时更新）
+
+\sh{4. 美式期权处理}
+每个中间节点比较\key{继续持有}和\key{立即执行}：\\
+$f_t=\max\!\left\{e^{-r\tau}[qf_{t+1,u}+(1-q)f_{t+1,d}],\ \text{内在价值}\right\}$\\
+内在价值：看涨$=\max(S_t-K,0)$，看跌$=\max(K-S_t,0)$\\
+若内在价值$>$持有价值$\Rightarrow$提前执行最优
+
+\sh{5. CRR参数设定（与BS一致）}
+$u=e^{\sigma\sqrt{\Delta t}}$，$d=e^{-\sigma\sqrt{\Delta t}}=1/u$，$\Delta t=T/n$\\
+$q=\frac{e^{r\Delta t}-d}{u-d}$\\
+$n\to\infty$时，二叉树价格收敛至Black-Scholes价格
+
+\sh{6. 无套利与风险中性等价性}
+复制组合法（无套利）和风险中性概率法给出\key{完全相同的期权价格}\\
+真实概率$p$不影响定价！（市场已经把概率信息"定价"进股价了）\\
+风险中性世界中：$E^q[S_T]=S_0e^{rT}$（股票期望收益=$r_f$）
+
+\vfill\columnbreak
+
+%-------- CH12: Black-Scholes --------
+\h{【CH12 Black-Scholes模型】}
+
+\sh{1. GBM与BS假设}
+\key{几何布朗运动}：$dS=\mu S\,dt+\sigma S\,dW_t$\\
+$dW_t\sim N(0,dt)$；增量独立；$\mu$=漂移率，$\sigma$=波动率\\
+Ito引理：$d\ln S=(\mu-\sigma^2/2)dt+\sigma dW_t$\\
+$\ln(S_T/S_0)\sim N\!\left((\mu-\tfrac{\sigma^2}{2})T,\sigma^2T\right)$（对数正态）\\
+$E[S_T]=S_0e^{\mu T}$（真实概率）；定价用$r$代替$\mu$\\
+\key{BS假设}：GBM、无摩擦市场（无税/无交易成本）、允许连续交易动态复制、无红利、$r$和$\sigma$为常数
+
+\sh{2. BS公式（欧式，无红利）}
+$c=S_0N(d_1)-Ke^{-rT}N(d_2)$（看涨）\\
+$p=Ke^{-rT}N(-d_2)-S_0N(-d_1)$（看跌）\\
+$d_1=\frac{\ln(S_0/K)+(r+\sigma^2/2)T}{\sigma\sqrt{T}}$\\
+$d_2=d_1-\sigma\sqrt{T}=\frac{\ln(S_0/K)+(r-\sigma^2/2)T}{\sigma\sqrt{T}}$\\
+$N(\cdot)$：标准正态CDF；$N(-x)=1-N(x)$\\
+BS满足看涨-看跌平价：$c+Ke^{-rT}=p+S_0$ $\checkmark$\\
+\key{推导}：从风险中性定价，或从动态复制+BS偏微分方程\\
+BS偏微分方程：$\frac{\partial V}{\partial t}+rS\frac{\partial V}{\partial S}+\frac{1}{2}\sigma^2S^2\frac{\partial^2 V}{\partial S^2}=rV$
+
+\sh{3. BS公式——含红利调整}
+\key{短期（已知离散红利$D$）}：$\hat{S}=S_0-PV(D)$代入BS\\
+\key{连续股息率$q$（长期，如股指）}：$\hat{S}=S_0e^{-qT}$代入BS：\\
+$c=S_0e^{-qT}N(d_1)-Ke^{-rT}N(d_2)$\\
+$d_1=\frac{\ln(S_0/K)+(r-q+\sigma^2/2)T}{\sigma\sqrt{T}}$，$d_2=d_1-\sigma\sqrt{T}$
+
+\sh{4. Greeks（不要求）}
+\key{Delta}（对$S$敏感性，对冲比率）：\\
+$\Delta_c=N(d_1)>0$；$\Delta_p=N(d_1)-1<0$\\
+\key{Gamma}（Delta对$S$的变化率，非线性风险）：\\
+$\Gamma=\frac{N'(d_1)}{S_0\sigma\sqrt{T}}$（看涨看跌相同）\\
+\key{Vega}（对$\sigma$敏感性，波动率风险）：$\mathcal{V}=S_0\sqrt{T}N'(d_1)$\\
+Theta（时间衰减）：通常为负（期权随时间流逝价值降低）\\
+Rho：$\rho_c=KTe^{-rT}N(d_2)$；$\rho_p=-KTe^{-rT}N(-d_2)$\\
+\key{Delta对冲}：持有$-\Delta$份股票对每份期权，使组合Delta=0\\
+Delta需动态调整（因为$\Delta$随$S$和$t$变化）\\
+BS PDE关系：$\Theta+rS\Delta+\frac{1}{2}\Gamma\sigma^2S^2=rV$
+
+\sh{5. 隐含波动率}
+给定市场期权价格$c_{mkt}$，\key{反解}$\sigma$使$c_{BS}(\sigma)=c_{mkt}$\\
+隐含波动率=市场对未来波动率的预期（前瞻性指标）\\
+\key{波动率微笑/偏斜}：不同执行价$K$的隐含波动率不同（违反BS常数$\sigma$假设）\\
+实践中隐含波动率通常对低$K$更高（左偏，尾部风险溢价）
+
+\sh{6. 常用正态分布值}
+$N(0)=0.5$；$N(1.28)=0.9$；$N(1.645)=0.95$；$N(1.96)=0.975$；$N(2.326)=0.99$\\
+$N(-x)=1-N(x)$；$N'(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$（PDF）
+
+\sh{7. 重要对比与易错点总结}
+\key{CML vs SML}：CML横轴$\sigma$（全风险），仅限有效组合；SML横轴$\beta$，适用所有资产\\
+\key{风险中性概率$q\ne$真实概率}，但定价结果相同\\
+\key{远期}：开仓$f_0=0$，此后$f_t\ne0$；\key{期货}：逐日盯市，当日价值$\approx0$\\
+\key{美式看涨（无红利）}：不应提前执行，$C=c$；\key{美式看跌}：可能提前执行\\
+\key{VaR不满足次可加性（不相合）}；CVaR满足（相合）\\
+\key{对冲目标}：降低不确定性，\key{不是}获取额外收益\\
+\key{二次效用$\Leftrightarrow$MV准则}；CARA+正态$\Rightarrow$等价于最大化$\mu-\frac{a}{2}\sigma^2$\\
+\key{均值估计不稳定}（$\sigma_{\bar{r}}=\sigma/\sqrt{n}$，样本量大也不够精确）；方差估计相对可靠\\
+Jensen指数$J>0$跑赢CAPM基准；Sharpe用总风险$\sigma$；Treynor用系统风险$\beta$\\
+波动率$\sigma\uparrow$时，Call和Put价格均上升（非线性支付的凸性）\\
+$n\to\infty$二叉树（CRR）收敛至BS价格
+
+\end{multicols}
+\end{document}
